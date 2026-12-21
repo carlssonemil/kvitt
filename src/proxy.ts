@@ -1,14 +1,18 @@
-import { neonAuthMiddleware } from '@neondatabase/auth/next/server'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import {
+  COOKIE_PREFIX,
+  extractNeonAuthCookies,
+  fetchSession,
+  hasSessionCookie,
+  sessionCookies,
+  toBrowserCookies,
+} from '@/lib/auth/session'
 
 const NEON_AUTH_BASE_URL = process.env.NEON_AUTH_BASE_URL!
-const COOKIE_PREFIX = '__Secure-neon-auth'
 const VERIFIER_PARAM = 'neon_auth_session_verifier'
 const CHALLENGE_COOKIE = `${COOKIE_PREFIX}.session_challange`
 const PROXY_HEADERS = ['user-agent', 'authorization', 'referer', 'content-type']
-
-const handler = neonAuthMiddleware({ loginUrl: '/auth/sign-in' })
 
 /**
  * Exchange the OAuth verifier for a session without using a redirect.
@@ -35,11 +39,7 @@ async function exchangeVerifier(request: NextRequest): Promise<NextResponse | nu
 
   // Extract neon-auth cookies from the request
   const cookieHeader = request.headers.get('cookie') ?? ''
-  const neonCookies = cookieHeader
-    .split(';')
-    .map((c) => c.trim())
-    .filter((c) => c.startsWith(COOKIE_PREFIX))
-    .join('; ')
+  const neonCookies = extractNeonAuthCookies(cookieHeader)
 
   const reqHeaders = new Headers()
   for (const h of PROXY_HEADERS) {
@@ -79,11 +79,37 @@ async function exchangeVerifier(request: NextRequest): Promise<NextResponse | nu
     request: { headers: forwardedHeaders },
   })
 
-  for (const sc of upstreamSetCookies) {
-    response.headers.append('set-cookie', sc.replace(/;\s*Partitioned/i, ''))
+  return withCookies(response, toBrowserCookies(upstreamSetCookies))
+}
+
+function withCookies(response: NextResponse, cookies: string[]): NextResponse {
+  for (const cookie of cookies) response.headers.append('set-cookie', cookie)
+  return response
+}
+
+/**
+ * Checks the session, renewing it when due, and passes the cookies on to the
+ * browser. This is the only place page requests renew the session, since
+ * server components can't set cookies.
+ */
+async function checkSession(request: NextRequest, isProtected: boolean): Promise<NextResponse> {
+  const cookieHeader = request.headers.get('cookie')
+  const signIn = () => NextResponse.redirect(new URL('/auth/sign-in', request.url))
+
+  if (!hasSessionCookie(cookieHeader)) return isProtected ? signIn() : NextResponse.next()
+
+  let result: Awaited<ReturnType<typeof fetchSession>>
+  try {
+    result = await fetchSession(cookieHeader, { refresh: true })
+  } catch (error) {
+    // Unknown is not signed out. Pages check the session themselves, so if
+    // Neon Auth is still failing they show the retrying error page.
+    console.error('proxy: failed to check session', error)
+    return NextResponse.next()
   }
 
-  return response
+  const response = result.session || !isProtected ? NextResponse.next() : signIn()
+  return withCookies(response, sessionCookies(cookieHeader, result))
 }
 
 export async function proxy(request: NextRequest) {
@@ -91,19 +117,16 @@ export async function proxy(request: NextRequest) {
   const isProtected = pathname.startsWith('/groups') || pathname === '/profile'
   const hasVerifier = request.nextUrl.searchParams.has(VERIFIER_PARAM)
 
-  // On public routes without a verifier, skip auth entirely
-  if (!isProtected && !hasVerifier) {
-    return NextResponse.next()
-  }
-
   // Handle OAuth verifier exchange ourselves (fixes Safari iOS cookie issue)
   if (hasVerifier) {
     const result = await exchangeVerifier(request)
     if (result) return result
   }
 
-  // Fall through to the standard middleware for session checks
-  return handler(request)
+  // Static files such as icons and the manifest don't need a session
+  if (!isProtected && /\.\w+$/.test(pathname)) return NextResponse.next()
+
+  return checkSession(request, isProtected)
 }
 
 export const config = {

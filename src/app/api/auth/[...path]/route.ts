@@ -12,8 +12,9 @@
  * forward each cookie as its own Set-Cookie header.
  */
 
+import { extractNeonAuthCookies, toBrowserCookies } from '@/lib/auth/session'
+
 const NEON_AUTH_BASE_URL = process.env.NEON_AUTH_BASE_URL!
-const COOKIE_PREFIX = '__Secure-neon-auth'
 const PROXY_HEADERS = ['user-agent', 'authorization', 'referer', 'content-type']
 const RESPONSE_HEADERS_ALLOWLIST = [
   'content-type',
@@ -26,16 +27,6 @@ const RESPONSE_HEADERS_ALLOWLIST = [
   'set-auth-token',
   'x-neon-ret-request-id',
 ]
-
-function extractNeonAuthCookies(headers: Headers): string {
-  const cookieHeader = headers.get('cookie')
-  if (!cookieHeader) return ''
-  return cookieHeader
-    .split(';')
-    .map((c) => c.trim())
-    .filter((c) => c.startsWith(COOKIE_PREFIX))
-    .join('; ')
-}
 
 function getOrigin(request: Request): string {
   // Deliberately do NOT fall back to this app's own origin: better-auth's
@@ -65,7 +56,7 @@ async function handler(
     if (v) reqHeaders.set(h, v)
   }
   reqHeaders.set('Origin', getOrigin(request))
-  reqHeaders.set('Cookie', extractNeonAuthCookies(request.headers))
+  reqHeaders.set('Cookie', extractNeonAuthCookies(request.headers.get('cookie')))
   reqHeaders.set('X-Neon-Auth-Next-Middleware', 'true')
 
   const body = request.method !== 'GET' && request.method !== 'HEAD' ? await request.text() : undefined
@@ -96,8 +87,8 @@ async function handler(
   // `Partitioned` attribute that Neon Auth adds. Safari does not support
   // `Partitioned` and silently drops cookies that include it, which
   // prevents the OAuth challenge cookie from ever being stored.
-  for (const cookie of upstream.headers.getSetCookie()) {
-    respHeaders.append('set-cookie', cookie.replace(/;\s*Partitioned/i, ''))
+  for (const cookie of toBrowserCookies(upstream.headers.getSetCookie())) {
+    respHeaders.append('set-cookie', cookie)
   }
 
   return new Response(upstream.body, {

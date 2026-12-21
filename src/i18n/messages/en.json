@@ -336,6 +336,44 @@
     "subtitle": "New updates and improvements to Kvitt.",
     "entries": [
       {
+        "date": "2026-12-21",
+        "title": "Stay logged in, and a new home page",
+        "description": [
+          "You now stay logged in for as long as you keep using Kvitt. Before, you could be logged out a week after signing in, even if you used the app every day.",
+          "The home page has been redesigned around an example group, with plain answers to common questions.",
+          "On mobile, notifications now appear at the top of the screen so they don't cover the \"Add expense\" button."
+        ]
+      },
+      {
+        "date": "2026-10-16",
+        "title": "Correct expense dates and a Renovations category",
+        "description": [
+          "Fixed new expenses being saved with the day before the one you picked.",
+          "Calendar weeks now start on Monday.",
+          "Added Renovations as an expense category.",
+          "If Kvitt can't check your login while it's waking up, it now tries again instead of showing a \"This page couldn't load\" error."
+        ]
+      },
+      {
+        "date": "2026-09-21",
+        "title": "Clearer sign-in errors",
+        "description": [
+          "A wrong password, or any other problem when signing in, signing up or resetting your password, now shows a message in the form instead of sending you to an error page.",
+          "Fixed the \"Try again\" button on error pages, which didn't work."
+        ]
+      },
+      {
+        "date": "2026-08-07",
+        "title": "More reliable balances",
+        "description": [
+          "You can no longer settle more than what's owed. Before, paying too much made the debt disappear instead of leaving the difference to be paid back.",
+          "If an exchange rate is missing, the expense is now counted at its original amount and marked with a warning. Before, it was left out of the balance.",
+          "Members with an outstanding balance can't be removed from a group until they've settled up.",
+          "Groups with a long history open faster, since older expenses now load as you scroll. Filters still search the whole history.",
+          "The suggestion to hide a settled group now also shows up in groups where no settlements have been recorded."
+        ]
+      },
+      {
         "date": "2026-08-04",
         "title": "Guest members: split expenses with friends who don't want an account",
         "description": [

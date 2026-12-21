@@ -336,6 +336,44 @@
     "subtitle": "Nyheter och förbättringar i Kvitt.",
     "entries": [
       {
+        "date": "2026-12-21",
+        "title": "Förbli inloggad, och en ny startsida",
+        "description": [
+          "Du förblir nu inloggad så länge du fortsätter använda Kvitt. Tidigare kunde du loggas ut en vecka efter att du loggat in, även om du använde appen varje dag.",
+          "Startsidan har gjorts om kring en exempelgrupp, med raka svar på vanliga frågor.",
+          "På mobilen visas aviseringar nu högst upp på skärmen så att de inte täcker knappen \"Lägg till utgift\"."
+        ]
+      },
+      {
+        "date": "2026-10-16",
+        "title": "Rätt datum på utgifter och en ny kategori för renovering",
+        "description": [
+          "Fixade att nya utgifter sparades med dagen före den du valt.",
+          "Veckorna i kalendern börjar nu på måndag.",
+          "Lade till Renovering som utgiftskategori.",
+          "Om Kvitt inte kan kontrollera din inloggning medan appen vaknar försöker den nu igen istället för att visa ett fel om att sidan inte kunde laddas."
+        ]
+      },
+      {
+        "date": "2026-09-21",
+        "title": "Tydligare fel vid inloggning",
+        "description": [
+          "Fel lösenord, eller andra problem när du loggar in, skapar konto eller återställer lösenordet, visas nu som ett meddelande i formuläret istället för att skicka dig till en felsida.",
+          "Fixade knappen \"Try again\" på felsidor, som inte fungerade."
+        ]
+      },
+      {
+        "date": "2026-08-07",
+        "title": "Pålitligare saldon",
+        "description": [
+          "Det går inte längre att betala mer än vad som är skyldigt. Tidigare försvann skulden om någon betalade för mycket, istället för att mellanskillnaden blev kvar att betala tillbaka.",
+          "Om en växelkurs saknas räknas utgiften nu med sitt ursprungliga belopp och markeras med en varning. Tidigare räknades den inte med i saldot.",
+          "Medlemmar med ett utestående saldo kan inte tas bort från en grupp förrän de har gjort upp.",
+          "Grupper med lång historik öppnas snabbare, eftersom äldre utgifter nu laddas när du scrollar. Filtren söker fortfarande i hela historiken.",
+          "Förslaget att dölja en uppgjord grupp visas nu även i grupper där inga uppgörelser har registrerats."
+        ]
+      },
+      {
         "date": "2026-08-04",
         "title": "Gästmedlemmar: dela utgifter med vänner som inte vill skapa ett konto",
         "description": [

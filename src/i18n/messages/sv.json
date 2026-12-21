@@ -26,44 +26,52 @@
   "home": {
     "tagline": "Delade utgifter på ett enkelt sätt",
     "balancesAuto": "Saldon beräknas automatiskt",
-    "kvittTooltip": "Svenska för att vara \"kvitt\", det vill säga alla är jämna",
     "preview": {
       "paidBy": "betald av {name}",
       "you": "Dig",
       "settlement": "uppgörelse"
     },
+    "createGroup": "Skapa en grupp",
     "hero": {
-      "headline": "Dela utgifter med vänner. Håll er",
-      "subheadline": "Kvitt gör det enkelt att hålla koll på delade kostnader, se vem som är skyldig vad och göra upp — allt på ett ställe.",
-      "getStarted": "Kom igång",
-      "signIn": "Logga in"
+      "headline": "Håll koll på vem som har betalat och vem som är skyldig vem",
+      "intro": "Kvitt är en liten app för att dela utgifter med vänner. Skapa en grupp, lägg in det ni betalar för, så räknar den ut resten.",
+      "haveAccount": "Jag har ett konto"
     },
-    "features": {
-      "headline": "Byggd för att hantera detaljerna",
-      "items": {
-        "expenses": {
-          "title": "Dela en utgift på ditt sätt",
-          "description": "Jämnt, med exakta belopp eller procent, vad som än känns rättvist."
-        },
-        "balances": {
-          "title": "Saldon som alltid är aktuella",
-          "description": "Se vem som är skyldig vad direkt. Saldon uppdateras så fort en utgift eller uppgörelse läggs till."
-        },
-        "stats": {
-          "title": "Se var pengarna faktiskt tar vägen",
-          "description": "Bryt ner utgifter per kategori eller månad, så mönstren inte är en gåta."
-        },
-        "currencies": {
-          "title": "Alla valutor, omvandlade automatiskt",
-          "description": "Betalat i euro på resan? Kvitt omvandlar det till gruppens valuta enligt dagens kurs."
-        }
+    "example": {
+      "label": "Exempel på en grupp i Kvitt",
+      "groupName": "Helg i Åre",
+      "expenses": {
+        "fuel": "Bensin",
+        "lunch": "Lunch",
+        "groceries": "Matinköp",
+        "cabin": "Stuga"
+      },
+      "youOwe": "<b>Du</b> är skyldig <b>{to}</b>",
+      "owes": "<b>{from}</b> är skyldig <b>{to}</b>"
+    },
+    "questions": {
+      "accounts": {
+        "question": "Måste alla ha ett konto?",
+        "answer": "Nej. Du kan lägga till någon som gäst, och de kan ta över sin plats i gruppen om de skaffar ett konto senare."
+      },
+      "unequal": {
+        "question": "Och om vi inte delar lika?",
+        "answer": "Ange exakta belopp eller procent för den utgiften. Anna tog bara en kaffe till lunchen, så hon står för 50 kr."
+      },
+      "currencies": {
+        "question": "Och om jag betalade i euro?",
+        "answer": "Lägg in det i euro, som Björn gjorde med bensinen. Kvitt räknar om det till gruppens valuta."
+      },
+      "payments": {
+        "question": "Kan vi betala varandra i Kvitt?",
+        "answer": "Nej. Betala varandra som ni brukar och registrera det sedan, så stämmer saldot."
+      },
+      "trips": {
+        "question": "Är det bara för resor?",
+        "answer": "Nej, det funkar lika bra för ett delat boende. Ni kan se vad ni har lagt per månad och kategori."
       }
     },
-    "cta": {
-      "headline": "Redo att dela din första utgift?",
-      "body": "Skapa en grupp, bjud in dina vänner och börja hålla koll.",
-      "button": "Kom igång"
-    }
+    "ending": "Lägg in första utgiften, så är ni snart kvitt."
   },
   "groups": {
     "title": "Dina grupper",

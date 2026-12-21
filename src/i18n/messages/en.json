@@ -26,44 +26,52 @@
   "home": {
     "tagline": "Shared expenses made simple",
     "balancesAuto": "Balances calculated automatically",
-    "kvittTooltip": "Swedish for \"even\", as in all settled up",
     "preview": {
       "paidBy": "paid by {name}",
       "you": "You",
       "settlement": "settlement"
     },
+    "createGroup": "Create a group",
     "hero": {
-      "headline": "Split expenses with friends. Stay",
-      "subheadline": "Kvitt makes it easy to track shared costs, see who owes what, and settle up — all in one place.",
-      "getStarted": "Get started",
-      "signIn": "Sign in"
+      "headline": "Keep track of who paid, and who owes whom",
+      "intro": "Kvitt is a small app for sharing expenses with friends. Make a group, add things as you pay for them, and it does the sums.",
+      "haveAccount": "I have an account"
     },
-    "features": {
-      "headline": "Built to handle the details",
-      "items": {
-        "expenses": {
-          "title": "Split any expense your way",
-          "description": "Equally, by exact amounts, or by percentage, whichever is fair."
-        },
-        "balances": {
-          "title": "Balances that stay current",
-          "description": "See who owes what at a glance. Balances update the moment an expense or settlement is added."
-        },
-        "stats": {
-          "title": "See where the money goes",
-          "description": "Break spending down by category or by month, so patterns aren't a mystery."
-        },
-        "currencies": {
-          "title": "Any currency, converted automatically",
-          "description": "Paid in euros on a trip? Kvitt converts it to the group's currency at today's rate."
-        }
+    "example": {
+      "label": "Example of a group in Kvitt",
+      "groupName": "Åre weekend",
+      "expenses": {
+        "fuel": "Fuel",
+        "lunch": "Lunch",
+        "groceries": "Groceries",
+        "cabin": "Cabin"
+      },
+      "youOwe": "<b>You</b> owe <b>{to}</b>",
+      "owes": "<b>{from}</b> owes <b>{to}</b>"
+    },
+    "questions": {
+      "accounts": {
+        "question": "Does everyone need an account?",
+        "answer": "No. You can add someone as a guest, and they can take over their spot in the group later if they sign up."
+      },
+      "unequal": {
+        "question": "What if we don’t split it equally?",
+        "answer": "Enter exact amounts or percentages for that expense. Anna only had a coffee at lunch, so she’s down for 50 kr."
+      },
+      "currencies": {
+        "question": "What if I paid in euros?",
+        "answer": "Add it in euros, like Björn did with the fuel. Kvitt converts it to the currency your group uses."
+      },
+      "payments": {
+        "question": "Can I pay people through Kvitt?",
+        "answer": "No. Pay each other however you normally do, then record it so the balance is right."
+      },
+      "trips": {
+        "question": "Is it only for trips?",
+        "answer": "No, it works just as well for a shared flat. You can see what you’ve spent by month and by category."
       }
     },
-    "cta": {
-      "headline": "Ready to split your first expense?",
-      "body": "Create a group, invite your friends, and start tracking.",
-      "button": "Get started"
-    }
+    "ending": "Kvitt is Swedish for being even with someone."
   },
   "groups": {
     "title": "Your groups",

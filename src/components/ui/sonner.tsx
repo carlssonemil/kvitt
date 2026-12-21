@@ -1,15 +1,20 @@
 "use client"
 
 import { useTheme } from "next-themes"
+import { useMediaQuery } from "@/hooks/use-media-query"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
 
 const Toaster = ({ ...props }: ToasterProps) => {
   const { theme = "system" } = useTheme()
+  // Sonner switches to its full-width mobile layout at max-width: 600px.
+  // Toasts sit at the top there so they don't cover bottom actions like "Add expense".
+  const isDesktop = useMediaQuery("(min-width: 601px)")
 
   return (
     <Sonner
       theme={theme as ToasterProps["theme"]}
+      position={isDesktop ? "bottom-right" : "top-center"}
       className="toaster group"
       icons={{
         success: (

@@ -2,8 +2,9 @@ import { neonAuth } from '@/lib/auth/server'
 import { redirect, notFound } from 'next/navigation'
 import { sql } from '@/lib/db'
 import { ensureUser } from '@/lib/ensure-user'
-import { getGroupMembers, getGroupFeedPage, getGroupFeedCounts, getGroupFeedCategories } from '@/lib/queries'
+import { getGroupMembers, getGroupFeedPage, getGroupFeedCounts, getGroupFeedCategories, getSwishNumbers } from '@/lib/queries'
 import { computeBalances } from '@/lib/balance'
+import { buildSwishUrl, SWISH_CURRENCY } from '@/lib/swish'
 import type { DbGroup } from '@/types/database'
 import Link from 'next/link'
 import { ArrowLeftIcon, HandCoinsIcon } from 'lucide-react'
@@ -70,6 +71,17 @@ export default async function GroupPage({ params }: PageProps<'/groups/[id]'>) {
   const isFullySettled = !balances.some(b => b.from_user_id === dbUser.id || b.to_user_id === dbUser.id)
   const hasHistory = feedCounts.expenseCount > 0 || feedCounts.settlementCount > 0
   const suggestHide = !group.hidden_at && isFullySettled && hasHistory
+
+  // Only the people you owe, so nobody else's number reaches the browser. Balances with a
+  // missing exchange rate are skipped since their amount isn't the right one to pay.
+  const swishable = group.currency === SWISH_CURRENCY
+    ? balances.filter(b => b.from_user_id === dbUser.id && !b.hasConversionWarning)
+    : []
+  const swishNumbers = await getSwishNumbers(swishable.map(b => b.to_user_id))
+  const swishUrls = Object.fromEntries(swishable.map(b => {
+    const number = swishNumbers.get(b.to_user_id)
+    return [b.to_user_id, number ? buildSwishUrl({ number, amount: b.amount, message: group.name }) : null]
+  }))
 
   const memberList = members.map(m => ({
     id: m.user_id,
@@ -148,6 +160,7 @@ export default async function GroupPage({ params }: PageProps<'/groups/[id]'>) {
             groupId={id}
             groupCurrency={group.currency}
             currentUserId={dbUser.id}
+            swishUrls={swishUrls}
           />
         </TabsContent>
 

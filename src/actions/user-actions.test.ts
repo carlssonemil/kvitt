@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { updateProfile, deleteAccount, updateLocale } from './user-actions'
+import { updateProfile, updateSwishNumber, deleteAccount, updateLocale } from './user-actions'
 
 const { neonAuth, ensureUser, revalidatePath, sqlMock, cookieSet } = vi.hoisted(() => ({
   neonAuth: vi.fn(),
@@ -72,6 +72,31 @@ describe('updateProfile', () => {
   })
 })
 
+describe('updateSwishNumber', () => {
+  const phoneUpdate = () => sqlMock.mock.calls.find(([s]) => textOf(s).includes('UPDATE users SET phone'))
+
+  it('rejects when unauthenticated', async () => {
+    neonAuth.mockResolvedValue({ session: null, user: null })
+    expect(await updateSwishNumber('0701234567')).toEqual({ error: 'Not authenticated' })
+  })
+
+  it('rejects an invalid number without saving', async () => {
+    expect(await updateSwishNumber('12345')).toEqual({ error: 'Invalid phone number' })
+    expect(phoneUpdate()).toBeUndefined()
+  })
+
+  it('stores the number the way Swish wants it', async () => {
+    expect(await updateSwishNumber('070-123 45 67')).toEqual({})
+    expect(phoneUpdate()?.slice(1)).toEqual(['46701234567', 'user-1'])
+    expect(revalidatePath).toHaveBeenCalledWith('/profile')
+  })
+
+  it('removes the number when empty', async () => {
+    expect(await updateSwishNumber(' ')).toEqual({})
+    expect(phoneUpdate()?.slice(1)).toEqual([null, 'user-1'])
+  })
+})
+
 describe('deleteAccount', () => {
   it('rejects when unauthenticated', async () => {
     neonAuth.mockResolvedValue({ session: null, user: null })
@@ -103,6 +128,7 @@ describe('deleteAccount', () => {
     expect(result).toEqual({})
     const anonymizeCall = sqlMock.mock.calls.find(([s]) => textOf(s).includes("display_name = 'Deleted user'"))
     expect(anonymizeCall?.slice(1)).toEqual(['me@example.com'])
+    expect(textOf(anonymizeCall![0])).toContain('phone = NULL')
     const transferCall = sqlMock.mock.calls.find(([s]) => textOf(s).includes('SET created_by = ('))
     expect(transferCall?.slice(1)).toEqual(['user-1', 'user-1', 'user-1'])
     const cascadeDeleteCall = sqlMock.mock.calls.find(([s]) => textOf(s).includes('DELETE FROM groups g'))

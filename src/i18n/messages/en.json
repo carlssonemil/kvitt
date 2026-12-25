@@ -64,7 +64,7 @@
       },
       "payments": {
         "question": "Can I pay people through Kvitt?",
-        "answer": "No. Pay each other however you normally do, then record it so the balance is right."
+        "answer": "Not in Kvitt itself, but if your group uses SEK you can open Swish with the amount filled in. However you pay, record it afterwards so the balance is right."
       },
       "trips": {
         "question": "Is it only for trips?",
@@ -183,6 +183,9 @@
     "successToast": "Group created"
   },
   "settleUp": {
+    "payWithSwish": "Pay with Swish",
+    "swishRecordHint": "Paid? Tap Settle up to record it.",
+    "swishNoNumber": "{name} hasn't added a Swish number yet.",
     "trigger": "Settle up",
     "dialogTitle": "Record a settlement",
     "dialogDesc": "Record a payment between two group members.",
@@ -271,6 +274,10 @@
     "title": "Profile",
     "displayNameLabel": "Display name",
     "emailLabel": "Email",
+    "swishLabel": "Swish number",
+    "optional": "(optional)",
+    "swishHint": "Only shared with people who owe you money in a SEK group.",
+    "swishInvalid": "Enter a Swedish mobile number, like 070-123 45 67.",
     "saving": "Saving…",
     "saved": "Saved",
     "dangerZone": "Danger zone",
@@ -303,11 +310,11 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "lastUpdated": "Last updated: March 2026",
+    "lastUpdated": "Last updated: December 2026",
     "whatWeCollect": "What we collect",
-    "whatWeCollectBody": "We collect your name, email address, and the data you create in the app — groups, expenses, and settlements. We also collect basic usage data to keep the service running.",
+    "whatWeCollectBody": "We collect your name, email address, and the data you create in the app — groups, expenses, and settlements. We also collect basic usage data to keep the service running. If you add a Swish number to your profile, we store that too.",
     "howWeUseIt": "How we use it",
-    "howWeUseItBody": "Your data is used solely to provide the Kvitt service. We don't sell it, share it with advertisers, or use it for any purpose beyond operating the app.",
+    "howWeUseItBody": "Your data is used solely to provide the Kvitt service. We don't sell it, share it with advertisers, or use it for any purpose beyond operating the app. Your Swish number is only shared with people who owe you money in a group that uses SEK, so they can pay you.",
     "dataStorage": "Data storage",
     "dataStorageBody": "Data is stored securely in the cloud. We take reasonable technical measures to protect it, but no system is perfectly secure.",
     "yourRights": "Your rights",
@@ -335,6 +342,15 @@
     "title": "Changelog",
     "subtitle": "New updates and improvements to Kvitt.",
     "entries": [
+      {
+        "date": "2026-12-25",
+        "title": "Pay with Swish",
+        "description": [
+          "In groups that use SEK, you can now open Swish from the Balances tab on your phone with the number, amount and group name filled in. Once you've paid, tap \"Settle up\" to record it.",
+          "You can add your Swish number on your profile. It's only shared with people who owe you money in a SEK group.",
+          "Fixed changes to your display name being undone the next time you opened Kvitt."
+        ]
+      },
       {
         "date": "2026-12-21",
         "title": "Stay logged in, and a new home page",

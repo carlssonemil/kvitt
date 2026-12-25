@@ -64,7 +64,7 @@
       },
       "payments": {
         "question": "Kan vi betala varandra i Kvitt?",
-        "answer": "Nej. Betala varandra som ni brukar och registrera det sedan, så stämmer saldot."
+        "answer": "Inte i själva Kvitt, men om gruppen använder SEK kan du öppna Swish med beloppet ifyllt. Registrera betalningen efteråt, hur ni än betalar, så stämmer saldot."
       },
       "trips": {
         "question": "Är det bara för resor?",
@@ -183,6 +183,9 @@
     "successToast": "Grupp skapad"
   },
   "settleUp": {
+    "payWithSwish": "Betala med Swish",
+    "swishRecordHint": "Betalat? Tryck på Gör upp för att registrera det.",
+    "swishNoNumber": "{name} har inte lagt till något Swish-nummer än.",
     "trigger": "Gör upp",
     "dialogTitle": "Registrera en uppgörelse",
     "dialogDesc": "Registrera en betalning mellan två gruppmedlemmar.",
@@ -271,6 +274,10 @@
     "title": "Profil",
     "displayNameLabel": "Visningsnamn",
     "emailLabel": "E-post",
+    "swishLabel": "Swish-nummer",
+    "optional": "(valfritt)",
+    "swishHint": "Visas bara för personer som är skyldiga dig pengar i en grupp med SEK.",
+    "swishInvalid": "Ange ett svenskt mobilnummer, till exempel 070-123 45 67.",
     "saving": "Sparar…",
     "saved": "Sparat",
     "dangerZone": "Riskzon",
@@ -303,11 +310,11 @@
   },
   "privacy": {
     "title": "Integritetspolicy",
-    "lastUpdated": "Senast uppdaterad: mars 2026",
+    "lastUpdated": "Senast uppdaterad: december 2026",
     "whatWeCollect": "Vad vi samlar in",
-    "whatWeCollectBody": "Vi samlar in ditt namn, din e-postadress och den data du skapar i appen — grupper, utgifter och uppgörelser. Vi samlar även in grundläggande användningsdata för att hålla tjänsten igång.",
+    "whatWeCollectBody": "Vi samlar in ditt namn, din e-postadress och den data du skapar i appen — grupper, utgifter och uppgörelser. Vi samlar även in grundläggande användningsdata för att hålla tjänsten igång. Om du lägger till ett Swish-nummer i din profil sparar vi även det.",
     "howWeUseIt": "Hur vi använder det",
-    "howWeUseItBody": "Din data används enbart för att tillhandahålla Kvitt-tjänsten. Vi säljer den inte, delar den inte med annonsörer eller använder den för något annat syfte än att driva appen.",
+    "howWeUseItBody": "Din data används enbart för att tillhandahålla Kvitt-tjänsten. Vi säljer den inte, delar den inte med annonsörer eller använder den för något annat syfte än att driva appen. Ditt Swish-nummer visas bara för personer som är skyldiga dig pengar i en grupp som använder SEK, så att de kan betala dig.",
     "dataStorage": "Datalagring",
     "dataStorageBody": "Data lagras säkert i molnet. Vi vidtar rimliga tekniska åtgärder för att skydda den, men inget system är helt säkert.",
     "yourRights": "Dina rättigheter",
@@ -335,6 +342,15 @@
     "title": "Ändringslogg",
     "subtitle": "Nyheter och förbättringar i Kvitt.",
     "entries": [
+      {
+        "date": "2026-12-25",
+        "title": "Betala med Swish",
+        "description": [
+          "I grupper som använder SEK kan du nu öppna Swish från fliken Saldon på mobilen, med nummer, belopp och gruppens namn ifyllda. När du har betalat trycker du på \"Gör upp\" för att registrera det.",
+          "Du kan lägga till ditt Swish-nummer i din profil. Det visas bara för personer som är skyldiga dig pengar i en grupp med SEK.",
+          "Fixade att ett ändrat visningsnamn återställdes nästa gång du öppnade Kvitt."
+        ]
+      },
       {
         "date": "2026-12-21",
         "title": "Förbli inloggad, och en ny startsida",

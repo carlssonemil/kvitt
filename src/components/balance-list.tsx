@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import type { Balance } from '@/types/database'
 import { Currency } from '@/components/currency'
 import { SettleUpDialog } from '@/components/settle-up-dialog'
@@ -8,6 +9,7 @@ import { EmptyState } from '@/components/empty-state'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
 
@@ -22,9 +24,11 @@ interface BalanceListProps {
   groupId: string
   groupCurrency: string
   currentUserId: string
+  /** Payment link per person you owe. Null when they haven't added a number, missing when Swish doesn't apply. */
+  swishUrls: Record<string, string | null>
 }
 
-function BalanceRow({ balance, groupId, groupCurrency, members, showSettleUp, shortenTo, currentUserId }: {
+function BalanceRow({ balance, groupId, groupCurrency, members, showSettleUp, shortenTo, currentUserId, swishUrl }: {
   balance: Balance
   groupId: string
   groupCurrency: string
@@ -32,6 +36,7 @@ function BalanceRow({ balance, groupId, groupCurrency, members, showSettleUp, sh
   showSettleUp: boolean
   shortenTo?: boolean
   currentUserId: string
+  swishUrl?: string | null
 }) {
   const t = useTranslations('balance')
   const tc = useTranslations('common')
@@ -111,6 +116,17 @@ function BalanceRow({ balance, groupId, groupCurrency, members, showSettleUp, sh
                 </span>
               </p>
             ))}
+            {/* Swish only exists on phones, so this is hidden on devices with a mouse */}
+            {swishUrl && (
+              <Button asChild size="lg" className="hidden w-full mt-3 pointer-coarse:flex">
+                <a href={swishUrl}>
+                  <span className="flex size-5 items-center justify-center rounded-full bg-white">
+                    <Image src="/swish.svg" alt="" width={14} height={14} />
+                  </span>
+                  {ts('payWithSwish')}
+                </a>
+              </Button>
+            )}
             {showSettleUp && (
               <SettleUpDialog
                 groupId={groupId}
@@ -120,11 +136,16 @@ function BalanceRow({ balance, groupId, groupCurrency, members, showSettleUp, sh
                 defaultToId={balance.to_user_id}
                 defaultAmount={balance.amount}
                 trigger={
-                  <Button variant="outline" size="sm" className="w-full mt-3">
+                  <Button variant="outline" size="sm" className={cn('w-full mt-3', swishUrl && 'pointer-coarse:mt-2 pointer-coarse:h-10')}>
                     {shortenTo ? t('markSettled') : ts('trigger')}
                   </Button>
                 }
               />
+            )}
+            {swishUrl !== undefined && (
+              <p className="hidden mt-2 text-xs text-muted-foreground pointer-coarse:block">
+                {swishUrl ? ts('swishRecordHint') : ts('swishNoNumber', { name: balance.to_user_name })}
+              </p>
             )}
           </div>
         </CollapsibleContent>
@@ -133,7 +154,7 @@ function BalanceRow({ balance, groupId, groupCurrency, members, showSettleUp, sh
   )
 }
 
-export function BalanceList({ balances, members, groupId, groupCurrency, currentUserId }: BalanceListProps) {
+export function BalanceList({ balances, members, groupId, groupCurrency, currentUserId, swishUrls }: BalanceListProps) {
   const t = useTranslations('balance')
 
   if (balances.length === 0) {
@@ -167,7 +188,7 @@ export function BalanceList({ balances, members, groupId, groupCurrency, current
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
               >
-                <BalanceRow balance={balance} groupId={groupId} groupCurrency={groupCurrency} members={members} showSettleUp currentUserId={currentUserId} />
+                <BalanceRow balance={balance} groupId={groupId} groupCurrency={groupCurrency} members={members} showSettleUp currentUserId={currentUserId} swishUrl={swishUrls[balance.to_user_id]} />
               </motion.div>
             ))}
           </AnimatePresence>

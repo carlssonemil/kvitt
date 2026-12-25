@@ -27,6 +27,16 @@ describe('ensureUser', () => {
     expect(values).toEqual(['bob', 'bob@example.com', null])
   })
 
+  it('keeps the display name of an existing user', async () => {
+    sqlMock.mockResolvedValue([{ id: 'u1', display_name: 'Ali', email: 'alice@example.com' }])
+
+    await ensureUser({ email: 'alice@example.com', name: 'Alice', image: null })
+
+    const onConflict = sqlMock.mock.calls[0][0].join('').split('DO UPDATE SET')[1]
+    expect(onConflict).toContain('avatar_url')
+    expect(onConflict).not.toContain('display_name')
+  })
+
   it('returns the upserted row', async () => {
     const row = { id: 'u1', display_name: 'Alice', email: 'alice@example.com' }
     sqlMock.mockResolvedValue([row])

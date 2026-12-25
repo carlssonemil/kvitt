@@ -10,6 +10,7 @@ export interface DbUser {
   deleted_at: string | null
   is_guest: boolean
   claim_token: string | null
+  phone: string | null
 }
 
 export interface DbGroup {

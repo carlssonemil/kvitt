@@ -26,7 +26,7 @@ export default async function ProfilePage() {
   return (
     <main className="max-w-3xl mx-auto w-full px-4 py-8">
       <h1 className="text-2xl font-bold mb-2">{t('title')}</h1>
-      <ProfileForm displayName={dbUser.display_name} email={dbUser.email} />
+      <ProfileForm displayName={dbUser.display_name} email={dbUser.email} phone={dbUser.phone} />
     </main>
   )
 }

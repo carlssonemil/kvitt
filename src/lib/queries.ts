@@ -253,6 +253,14 @@ export async function getGroupMembers(groupId: string): Promise<GroupMemberWithU
   return rows as GroupMemberWithUser[]
 }
 
+export async function getSwishNumbers(userIds: string[]): Promise<Map<string, string>> {
+  if (userIds.length === 0) return new Map()
+  const rows = await sql`
+    SELECT id, phone FROM users WHERE id = ANY(${userIds}) AND phone IS NOT NULL
+  ` as { id: string; phone: string }[]
+  return new Map(rows.map(r => [r.id, r.phone]))
+}
+
 export async function getGroupStats(groupId: string, userId: string, groupCurrency: string): Promise<GroupStats> {
   const [
     totalsRows,

@@ -6,6 +6,7 @@ import { ensureUser } from '@/lib/ensure-user'
 import { revalidatePath } from 'next/cache'
 import { ROUTES } from '@/lib/constants'
 import { cookies } from 'next/headers'
+import { normalizeSwishNumber } from '@/lib/swish'
 import { LOCALE_COOKIE, isValidLocale, type Locale } from '@/i18n/locale'
 
 export async function updateProfile(formData: FormData): Promise<{ error?: string }> {
@@ -35,6 +36,30 @@ export async function updateProfile(formData: FormData): Promise<{ error?: strin
   }
 }
 
+export async function updateSwishNumber(input: string): Promise<{ error?: string }> {
+  const { session, user } = await neonAuth()
+  if (!session || !user) return { error: 'Not authenticated' }
+
+  const phone = input.trim() ? normalizeSwishNumber(input) : null
+  if (input.trim() && !phone) return { error: 'Invalid phone number' }
+
+  try {
+    const dbUser = await ensureUser({
+      email: user.email ?? '',
+      name: user.name ?? null,
+      image: user.image ?? null,
+    })
+
+    await sql`UPDATE users SET phone = ${phone} WHERE id = ${dbUser.id}`
+
+    revalidatePath(ROUTES.PROFILE)
+    return {}
+  } catch (err) {
+    console.error('updateSwishNumber error:', err)
+    return { error: 'Something went wrong. Please try again.' }
+  }
+}
+
 export async function deleteAccount(): Promise<{ error?: string }> {
   const { session, user } = await neonAuth()
   if (!session || !user) return { error: 'Not authenticated' }
@@ -44,6 +69,7 @@ export async function deleteAccount(): Promise<{ error?: string }> {
       UPDATE users
       SET display_name = 'Deleted user',
           avatar_url = NULL,
+          phone = NULL,
           email = 'deleted-' || id || '@deleted.local',
           deleted_at = now()
       WHERE email = ${user.email ?? ''}
